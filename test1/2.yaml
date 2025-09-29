@@ -1,0 +1,23 @@
+openapi: 3.0.3
+info:
+  title: Subschema Ref
+  version: 1.0.0
+paths:
+  /orders:
+    get:
+      responses:
+        "200":
+          description: ok
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Order/properties/customer"
+components:
+  schemas:
+    Order:
+      type: object
+      properties:
+        customer:
+          type: object
+          properties:
+            name: { type: string }

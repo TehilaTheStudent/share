@@ -1,0 +1,115 @@
+# openapi: 3.0.3
+# info:
+#   title: Nested Ref Example
+#   version: 1.0.0
+
+# paths: {}
+# #   /orders:
+# #     post:
+# #       summary: Create an order
+# #       requestBody:
+# #         required: true
+# #         content:
+# #           application/json:
+# #             schema:
+# #               $ref: '#/components/schemas/Order'
+# #       responses:
+# #         '200':
+# #           description: Order created
+# #           content:
+# #             application/json:
+# #               schema:
+# #                 $ref: '#/components/schemas/OrderResponse'
+
+# components:
+#   schemas:
+#     # Top-level schema
+#     Order:
+#       type: object
+#       properties:
+#         customer:
+#           $ref: '#/components/schemas/Customer'
+#         items:
+#           type: array
+#           items:
+#             $ref: '#/components/schemas/OrderItem'
+#         metadata:
+#           $ref: '#/components/schemas/OrderMetadata'
+#       required: [customer, items]
+
+#     # Nested reference 1
+#     Customer:
+#       type: object
+#       properties:
+#         id:
+#           type: string
+#         profile:
+#           $ref: '#/components/schemas/UserProfile'
+#       required: [id, profile]
+
+#     # Nested reference 2
+#     UserProfile:
+#       type: object
+#       properties:
+#         email:
+#           type: string
+#           format: email
+#         name:
+#           type: string
+#       required: [email]
+
+#     # Nested reference 3 inside array
+#     OrderItem:
+#       type: object
+#       properties:
+#         product:
+#           $ref: '#/components/schemas/Product'
+#         quantity:
+#           type: integer
+#       required: [product, quantity]
+
+#     Product:
+#       type: object
+#       properties:
+#         id:
+#           type: string
+#         title:
+#           type: string
+#         price:
+#           type: number
+#       required: [id, title, price]
+
+#     # Nested ref inside nested object
+#     OrderMetadata:
+#       type: object
+#       properties:
+#         audit:
+#           $ref: '#/components/schemas/AuditInfo'
+#         createdAt:
+#           type: string
+#           format: date-time
+
+#     AuditInfo:
+#       type: object
+#       properties:
+#         user:
+#           $ref: '#/components/schemas/User'
+#         timestamp:
+#           type: string
+#           format: date-time
+
+#     User:
+#       type: object
+#       properties:
+#         id:
+#           type: string
+#         username:
+#           type: string
+
+#     OrderResponse:
+#       type: object
+#       properties:
+#         orderId:
+#           type: string
+#         success:
+#           type: boolean

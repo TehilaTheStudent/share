@@ -1,0 +1,20 @@
+openapi: 3.0.3
+info:
+  title: Parameter Ref
+  version: 1.0.0
+paths:
+  /users:
+    get:
+      parameters:
+        - $ref: "#/components/parameters/UserId"
+      responses:
+        "200":
+          description: ok
+components:
+  parameters:
+    UserId:
+      name: userId
+      in: query
+      required: true
+      schema:
+        type: string

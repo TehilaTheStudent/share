@@ -1,0 +1,17 @@
+swagger: "2.0"
+info:
+  title: Swagger 2 Ref
+  version: 1.0.0
+paths:
+  /old:
+    get:
+      responses:
+        "200":
+          description: ok
+          schema:
+            $ref: "#/definitions/OldStyle"
+definitions:
+  OldStyle:
+    type: object
+    properties:
+      foo: { type: string }
